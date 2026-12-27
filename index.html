@@ -1,1 +1,33 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LingoAI</title>
+<style>
+  :root { color-scheme: light dark; --bg:#eef6ff; --text:#10243e; --card:#fff; --main:#1256c4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1a2b; --text:#eef6ff; --card:#1a2b45; --main:#7db2ff; } }
+  body { margin:0; padding:24px; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:420px; margin:auto; }
+  h1 { font-size:2.5rem; margin-bottom:4px; color:var(--main); }
+  button { display:block; width:100%; margin:12px 0; padding:18px; font-size:1.2rem; text-align:left;
+           border:2px solid var(--main); border-radius:14px; background:var(--card); color:var(--text); }
+  #answer { font-size:1.2rem; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LingoAI</h1>
+  <p>Выберите язык, который хотите учить</p>
+  <button onclick="choose('Английский', 'Hello — привет')">Английский</button>
+  <button onclick="choose('Узбекский', 'Salom — привет')">Узбекский</button>
+  <button onclick="choose('Русский', 'Привет — hello')">Русский</button>
+  <p id="answer" aria-live="polite"></p>
+</main>
+<script>
+  function choose(language, word) {
+    document.getElementById('answer').textContent = language + '. Первое слово: ' + word;
+  }
+</script>
+</body>
+</html>
